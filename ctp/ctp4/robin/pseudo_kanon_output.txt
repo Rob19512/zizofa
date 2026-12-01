@@ -1,0 +1,8 @@
+Part A - re-identified with a list of 600 emails: plain SHA-256 = 604
+Part A - same attack on email_hmac: re-identified = 0 (attacker cannot match without the secret key)
+Part B - 1079 of 1185 rows are unique (k=1) on ['postal_code', 'birth_year', 'loyalty_tier']
+  B1 dept+decade+tier: k=1 → 675/1185 (57.0%); k<5 → 1164/1185 (98.2%); min_k=1, median_k=1
+  B2 country+decade+tier: k=1 → 111/1185 (9.4%); k<5 → 421/1185 (35.5%); min_k=1, median_k=7
+Part B3 - suppress k<5 on ['country', 'birth_decade', 'loyalty_tier']: lost 457/1185 rows (38.6%); kept 728 (61.4%)
+  B3 after suppress: k=1 → 0/728 (0.0%); k<5 → 0/728 (0.0%); min_k=5, median_k=16
+Still useful? Yes for coarse country×decade×tier stats; no for rare segments or local targeting.

@@ -1,0 +1,3 @@
+An export leaves ShopFast only when re-identification is impractical: no reversible codes (HMAC/salt secret never ships with the file), and every published group has k≥5 on the quasi-identifiers after generalisation.
+Plain SHA-256 emails failed that bar (604/1185 re-identified from 600 leaked marketing emails); HMAC stopped the attack (0 hits) but remains personal data under GDPR.
+Our k-anon export needs country + birth decade + tier, then suppress k<5 (lost 38.6%, kept 728 rows with min_k=5) — useful for coarse stats, not local targeting.

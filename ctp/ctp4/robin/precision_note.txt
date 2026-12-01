@@ -1,0 +1,3 @@
+Baseline Presidio (20 PERSON + 20 DATE_TIME checked): PERSON ≈ 17/20 true (85%); DATE_TIME ≈ 5/20 true (25%) — most DATE_TIME hits are order ids / phone/IBAN fragments, not dates.
+Real PII in DATE_TIME is almost only DOBs in agent_notes (YYYY-MM-DD); on message, DATE_TIME is mostly noise so we dropped it for that column.
+After tuning (no DATE_TIME on message + PhoneRecognizer BE/ES): findings 1011 → 472; redacted CSV written with <PERSON>/<EMAIL>/<PHONE>/<IBAN>/<CARD>/<DATE>/<LOCATION>.

@@ -1,0 +1,17 @@
+table,column,personal_data_Y_N,category_identifier_contact_demographic_financial_freetext_none,classification_public_internal_confidential_restricted,why,who_may_see_it_in_clear,masking_rule_for_others
+customers,customer_id,Y,identifier,confidential,Direct key that identifies one person in ShopFast systems,support; ops; data_science (via salted pseudo only),salted hash or hide
+customers,first_name,Y,identifier,confidential,Direct identifier; with last_name identifies the person,support; account_admin,first initial only (e.g. C.)
+customers,last_name,Y,identifier,confidential,Direct identifier; high re-identification risk alone or with city,support; account_admin,hide
+customers,email,Y,contact,confidential,Direct contact identifier; used for login and marketing,support; marketing (consent only),mask local part c***@domain
+customers,phone,Y,contact,confidential,Direct contact identifier; often unique to one person,support_fr (FR rows) / support local,hide or last 2 digits only
+customers,birth_date,Y,demographic,confidential,Identifying attribute; special care with age; quasi-identifier with postal_code,support; account_admin,birth decade only (e.g. 1990s)
+customers,address,Y,contact,confidential,Precise location identifies household; high sensitivity,support; account_admin; shipping,hide
+customers,city,Y,demographic,confidential,Quasi-identifier; alone weak but strong with postal_code + birth_date + tier,support; analyst (ok in aggregates),keep or broaden to region if exported
+customers,postal_code,Y,demographic,confidential,Strong quasi-identifier especially with birth year and loyalty_tier,support; shipping,2-digit department (or country) for analytics exports
+customers,country,Y,demographic,internal,Low identifying power alone; needed for RLS and market splits,analyst; marketing; support; data_science,keep (ISO code)
+customers,marketing_consent,Y,none,internal,Personal data because linked to an identifiable customer; purpose limitation flag,marketing; support; admin,keep (boolean) — never show email without true consent
+customers,loyalty_tier,Y,demographic,internal,Linked to person; quasi-identifier when combined with postal_code + birth year,analyst; marketing; support,keep; suppress rows with k<5 in anon exports
+payments,card_last4,Y,financial,restricted,Payment card fragment; PCI-adjacent; still personal when linked to customer/order,payments; finance only,hide completely
+payments,amount,Y,financial,confidential,Transaction amount linked to a person via order; can reveal purchasing behaviour,finance; analyst (aggregates OK),keep in ops; aggregate or band for broad exports
+support_tickets,message,Y,freetext,confidential,Free text often contains names phones IBANs addresses; column controls miss it,support agents on the ticket,Presidio redact PERSON EMAIL PHONE IBAN CREDIT_CARD LOCATION
+support_tickets,agent_notes,Y,freetext,restricted,Internal notes frequently store DOB phone ID checks — high leak risk,support lead / agent on ticket,Presidio redact; never copy clear PII into logs
